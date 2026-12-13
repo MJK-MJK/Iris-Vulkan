@@ -677,6 +677,7 @@ public class Iris {
 
 	public static void initializeRenderBackend() {
 		GraphicsBackend.initialize(RenderSystem.getDevice());
+		logger.info("Initializing Iris render backend for {} device", GraphicsBackend.getActive());
 		renderBackend = GraphicsBackend.isOpenGL() ? new GlRenderBackend() : new VulkanRenderBackend();
 	}
 
