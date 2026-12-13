@@ -1,81 +1,81 @@
-![Iris: An open-source shaders mod compatible with OptiFine shader packs](docs/banner.png)
+![Iris：一款兼容 OptiFine 光影包的开源光影模组](docs/banner.png)
 
 # Iris
 
-## Links
+## 链接
 
-* **Visit [our website](https://irisshaders.dev) for downloads and pretty screenshots!**
-* * **Visit [Modrinth](https://modrinth.com/shaders) to find shader packs!**
-* Visit [our Discord server](https://discord.gg/jQJnav2jPu) to chat about the mod and get support! It's also a great place to get development updates right as they're happening.
-* Visit [the developer documentation](https://github.com/IrisShaders/Iris/tree/trunk/docs/development) for information on developing, building, and contributing to Iris!
+* **访问[我们的官网](https://irisshaders.dev)下载，欣赏精美截图！**
+* * **访问 [Modrinth](https://modrinth.com/shaders) 寻找光影包！**
+* 访问[我们的 Discord 服务器](https://discord.gg/jQJnav2jPu)聊天、获取支持！这里也是实时掌握开发动态的好去处。
+* 访问[开发者文档](https://github.com/IrisShaders/Iris/tree/trunk/docs/development)，了解如何开发、构建并为 Iris 贡献代码！
 
-## FAQ
+## 常见问题
 
-- Find answers to frequently asked questions on our [FAQ page](docs/faq.md).
-- Iris supports almost all shader packs, but a list of unsupported shader packs is available [here](docs/unsupportedshaders.md).
-- A list of unfixable limitations in Iris is available [here](docs/usage/limitations.md).
+- 在[常见问题页面](docs/faq.md)查找常见问题的答案。
+- Iris 支持几乎所有光影包，但[这里](docs/unsupportedshaders.md)列出了不受支持的光影包。
+- [这里](docs/usage/limitations.md)列出了 Iris 中无法修复的限制。
 
-## Why did you make Iris?
+## 为什么要做 Iris？
 
-Iris was created to fill a void that I saw in the Minecraft customization and graphical enhancement community: the lack of an open-source shaders mod that would let me load my favorite shader packs on modern versions of the game, while retaining performance and compatibility with modpacks. OptiFine, the current dominant mod for loading shader packs, has restrictive licensing that firmly stands in the way of any sort of tinkering, and is fairly notorious for having compatibility issues with the mods that I like. It's also mutually incompatible with Sodium, the best rendering optimization mod in existence by a large margin. ShadersMod was never updated past 1.12, and it lacks support for many of the many modern popular shader packs. So I created Iris, to try and solve these issues, and also address many other longstanding issues with shader packs.
+我创建 Iris，是为了填补我在 Minecraft 个性化与画质增强社区中看到的一片空白——缺少一款开源光影模组，能让我在现代版本的游戏中加载喜爱的光影包，同时兼顾性能与整合包的兼容性。OptiFine 是当前加载光影包的主流模组，但其许可条款限制重重，让任何折腾改进都无从下手，而且它与我喜欢的诸多模组存在兼容性问题，这一点也颇受诟病。它还与 Sodium 互不兼容——后者是目前遥遥领先、最出色的渲染优化模组。ShadersMod 从未更新到 1.12 之后的版本，也支持不了如今众多流行的光影包。于是我创建了 Iris，试图解决这些问题，也一并处理光影包领域许多由来已久的痛点。
 
-I first and foremost develop Iris to meet my own needs of a performance-oriented shaders mod with good compatibility and potential for tinkering. Iris when paired with Sodium delivers great performance on my machine, finally making it fully possible for me to actually play with shaders instead of just periodically switching them on to take pretty screenshots, then switching them off once I get tired of frame drops. Of course, as it turns out, I'm far from the only person who benefits from the development of Iris, which is why I've decided to release it to the public as an open-source mod.
+我开发 Iris，首先是出于自身需求——我想要一款注重性能、兼容性好、又便于折腾的模组。Iris 搭配 Sodium 在我的机器上性能出色，终于让我能真正开着光影玩游戏，而不是偶尔打开截几张美图，等掉帧烦了就关掉。当然，结果表明，从中受益的远不止我一人，所以我决定将它作为开源模组公开发布。
 
-Canvas is another shaders mod that has already gained some traction. Its big downside for me, however, is the fact that it doesn't support the existing popular OptiFine shader packs that I want to use. This is because it uses a new format for shader packs that isn't compatible with the existing format, in order to achieve many of its goals for better mod integration with shaders. And while Canvas now has a few nice shaders like Lumi Lights, I still want to have the option of using existing shader packs that were designed for OptiFine. Shader packs just aren't interchangeable, just like how you cannot hand a copy of *The Last Supper* to someone who wants a copy of the *Mona Lisa*. They're both great pieces of art, but you absolutely cannot just swap one out for the other. That being said, if you're a fan of the shader packs available for Canvas, then great! Canvas and Iris are both perfectly fine ways to enjoy shaders with Minecraft.
+Canvas 是另一款已经颇具人气的光影模组。然而对我来说，它最大的短板在于：不支持我想用的那些现成的热门 OptiFine 光影包。这是因为，为了达成与模组更深度融合等目标，它采用了一种与现有格式不兼容的全新光影包格式。尽管 Canvas 如今也有 Lumi Lights 等优秀光影，我仍希望保留使用为 OptiFine 设计的现有光影包的选择。光影包就是无法互换，就好比你不能把一幅《最后的晚餐》递给想要《蒙娜丽莎》的人。两者都是绝佳的艺术品，但你绝不能拿一幅去顶替另一幅。话虽如此，如果你喜欢 Canvas 的那些光影包，那也很好！Canvas 和 Iris 都是享受 Minecraft 光影的绝佳方式。
 
-## Goals
+## 目标
 
-These are the goals of Iris. Iris hasn't fully achieved all these goals, however we are getting close.
+以下是 Iris 的目标。Iris 尚未完全实现所有这些目标，不过我们正在稳步接近。
 
-* **Performance.** Iris should fully utilize your graphics card when paired with optimization mods like Sodium.
-* **Correctness.** Iris should try to be as issueless as possible in its implementation.
-* **Mod compatibility.** Iris should make a best effort to be compatible with modded environments.
-* **Backwards compatibility.** All existing ShadersMod / OptiFine shader packs should just work on Iris, without any modifications required.
-* **Features for shader pack developers.** Once Iris has full support for existing features of the shader pipeline and is reasonably bug free, I wish to expand the horizons of what's possible to do with Minecraft shader packs through the addition of new features to the shader pipeline. Unlimited color buffers, direct voxel data access, and fancy debug HUDs are some examples of features that I'd like to add in the future.
-* **A well-organized codebase.** I'd like for working with Iris code to be a pleasant experience overall.
-
-
-## About this fork
-
-This fork tracks the upstream [IrisShaders/Iris](https://github.com/IrisShaders/Iris) `26.3-new` branch. The OpenGL / Vulkan dual-backend framework — `GraphicsBackend`, `GlRenderBackend`, `VulkanRenderBackend`, and the Vulkan mixins — comes from upstream; this fork doesn't reimplement it.
-
-The goal here is to let Iris render with either OpenGL or Vulkan depending on the renderer Minecraft selects, on 26.1 and later, while staying compatible with existing Iris / OptiFine shader packs and resource packs.
-
-Changes made in this fork:
-
-* **More reliable backend detection.** `GraphicsBackend.initialize()` now reads the actual RenderPearl backend object through `FrontendDeviceAccessor.iris$getBackend()` and checks for `VulkanDevice` / `GlDevice`, instead of parsing the device name string. String parsing is kept only as a fallback. This avoids detecting the wrong renderer when the reported device name changes between 26.1 and later versions. See commit `ded6773`.
-* **Version-tolerant name parsing.** `GraphicsBackend.fromName()` now accepts versioned names such as `Vulkan 1.3`, `OpenGL 4.6`, and `GLES`, and adds `getActive()` / `isInitialized()` accessors plus a backend init log. See commit `04bda37`.
-
-These changes were verified by compiling the affected class against stub classes; a full Gradle build could not be completed in the build environment because the NeoForge / RenderPearl dependencies were unreachable, so final in-game verification is still pending.
+* **性能。** 与 Sodium 等优化模组搭配使用时，Iris 应能充分发挥显卡实力。
+* **正确性。** Iris 应在实现上尽量做到无瑕疵。
+* **模组兼容性。** Iris 应尽最大努力兼容各类模组环境。
+* **向后兼容。** 所有现有的 ShadersMod / OptiFine 光影包都应在 Iris 上直接可用，无需任何修改。
+* **面向光影包开发者的特性。** 待 Iris 完整支持着色管线的既有特性且基本无 bug 之后，我希望通过新增特性，拓展 Minecraft 光影包的可能性边界。无限颜色缓冲、直接访问体素数据、炫酷的调试 HUD 等，都是我未来想加入的特性示例。
+* **结构清晰的代码库。** 我希望处理 Iris 代码的整体体验是愉快的。
 
 
-## What's the current state of development?
+## 关于本分支
 
-Iris has public releases for the latest version of Minecraft that work with the official releases of Sodium. Iris is generally usable on most shader packs, and most shader packs are being designed with Iris support in mind.
+本分支跟踪上游 [IrisShaders/Iris](https://github.com/IrisShaders/Iris) 的 `26.3-new` 分支。OpenGL / Vulkan 双后端框架——`GraphicsBackend`、`GlRenderBackend`、`VulkanRenderBackend` 以及 Vulkan 相关 mixin——均来自上游，本分支并未重新实现。
 
-However, Iris is still not complete software. Performance can be improved, and more features are being added for shader developers. There are also some minor missing features from OptiFine that make the implementation incomplete.
+这里的目标是：在 26.1 及更高版本上，让 Iris 根据 Minecraft 选择的渲染器，使用 OpenGL 或 Vulkan 进行渲染，同时保持与现有 Iris / OptiFine 光影包和材质包的兼容。
 
-## How can I help?
+本分支所做的改动：
 
-* The Iris Discord server is looking for people willing to provide support and moderate the server! Go to #applications on our server if you'd like to apply.
-* Code review on open PRs is appreciated! This helps get important issues with PRs resolved before I give them a look.
-* Code contributions through PRs are also welcome! If you're working on a large / significant feature it's usually a good idea to talk about your plans beforehand, to make sure that work isn't wasted.
+* **更可靠的后端检测。** `GraphicsBackend.initialize()` 现在通过 `FrontendDeviceAccessor.iris$getBackend()` 读取真实的 RenderPearl 后端对象，并检查 `VulkanDevice` / `GlDevice`，而不再解析设备名字符串。字符串解析仅作为兜底。这样可避免在 26.1 与后续版本之间设备名发生变化时误判渲染器。详见提交 `ded6773`。
+* **兼容版本号的解析。** `GraphicsBackend.fromName()` 现在接受带版本号的名称，如 `Vulkan 1.3`、`OpenGL 4.6` 和 `GLES`，并新增 `getActive()` / `isInitialized()` 访问器以及后端初始化日志。详见提交 `04bda37`。
 
-## Credits
+这些改动已通过将受影响的类针对桩类（stub）编译的方式验证；由于构建环境中无法访问 NeoForge / RenderPearl 依赖，完整的 Gradle 构建未能完成，因此最终的游戏内验证仍待进行。
 
-* **TheOnlyThing and Vaerian**, for creating the excellent logo
-* **Mumfrey**, for creating the Mixin bytecode patching system used by Iris and Sodium internally
-* **The Fabric and Quilt projects**, for enabling the existence of mods like Iris that make many patches to the game
-* **JellySquid**, for creating Sodium, the best rendering optimization mod for Minecraft that currently exists, and for making it open-source
-* **All past, present, and future contributors to Iris**, for helping the project move along
-* **Dr. Rubisco**, for maintaining the website
-* **The Iris support and moderation team**, for handling user support requests and allowing me to focus on developing Iris
-* **daxnitro, karyonix, and sp614x**, for creating and maintaining the current shaders mods
 
-## License
+## 目前的开发进展如何？
 
-All code in this (Iris) repository is completely free and open source, and you are free to read, distribute, and modify the code as long as you abide by the (fairly reasonable) terms of the [GNU LGPLv3 license](https://github.com/IrisShaders/Iris/blob/master/LICENSE).
+Iris 已针对最新版 Minecraft 发布公开版本，可配合 Sodium 官方版本使用。Iris 在大多数光影包上都可正常使用，而且大多数光影包在设计时也已考虑到对 Iris 的支持。
 
-glsl-transformer is licensed under the GNU Affero General Public License version 3. This may affect your ability to distribute Iris.
+不过，Iris 仍是未竟之作。性能还有提升空间，面向光影开发者的特性也在持续增加。此外，尚有一些 OptiFine 的小特性未实现，使得功能仍不够完整。
 
-Though it's not legally required, I'd appreciate it if you could ask before hosting your own public downloads for compiled versions of Iris. Though if you want to add the mod to a site like MCBBS, that's fine, no need to ask me.
+## 我能帮上什么忙？
+
+* Iris Discord 服务器正在招募愿意提供支持和担任管理的人！想申请的话，请前往服务器的 #applications 频道。
+* 欢迎对开放的 PR 进行代码审查！这有助于在我查看之前解决 PR 中的重要问题。
+* 也欢迎通过 PR 贡献代码！如果你正在开发较大 / 重要的特性，最好事先聊聊你的计划，以免白费功夫。
+
+## 致谢
+
+* **TheOnlyThing 和 Vaerian**，感谢他们设计了出色的 logo
+* **Mumfrey**，感谢他创造了 Iris 和 Sodium 内部使用的 Mixin 字节码补丁系统
+* **Fabric 和 Quilt 项目**，正是它们让 Iris 这类需要对游戏打大量补丁的模组得以存在
+* **JellySquid**，感谢他创造了当今 Minecraft 最出色的渲染优化模组 Sodium，并将其开源
+* **Iris 所有过去、现在和未来的贡献者**，感谢他们推动项目不断前进
+* **Dr. Rubisco**，感谢他维护网站
+* **Iris 支持与管理团队**，感谢他们处理用户支持请求，让我得以专注于开发 Iris
+* **daxnitro、karyonix 和 sp614x**，感谢他们创造并维护当今的光影模组
+
+## 许可证
+
+本（Iris）仓库中的所有代码完全免费且开源，只要遵守[GNU LGPLv3 许可证](https://github.com/IrisShaders/Iris/blob/master/LICENSE)的条款（相当合理），你即可自由阅读、分发和修改代码。
+
+glsl-transformer 采用 GNU Affero 通用公共许可证第 3 版，这可能会影响你分发 Iris 的方式。
+
+虽然法律上并无要求，但如果你打算自行托管 Iris 编译版本的公开下载，我希望你能先告知我。不过，如果你想把这个模组发布到 MCBBS 之类的站点，完全没问题，无需征求我的意见。
