@@ -1,6 +1,10 @@
 package net.irisshaders.iris.pipeline;
 
 import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.backend.api.GpuDeviceBackend;
+import com.mojang.renderpearl.backend.opengl.GlDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import net.irisshaders.iris.mixin.FrontendDeviceAccessor;
 
 import java.util.Locale;
 
@@ -11,7 +15,28 @@ public enum GraphicsBackend {
 	private static volatile GraphicsBackend active;
 
 	public static void initialize(GpuDevice device) {
-		active = fromName(device.getDeviceInfo().backendName());
+		active = detect(device);
+	}
+
+	/**
+	 * Prefer the actual RenderPearl backend object. It reflects the renderer Minecraft
+	 * really created, so it does not depend on a driver-reported name string that may
+	 * change between 26.1 and later versions.
+	 */
+	private static GraphicsBackend detect(GpuDevice device) {
+		try {
+			GpuDeviceBackend backend = ((FrontendDeviceAccessor) device).iris$getBackend();
+			if (backend instanceof VulkanDevice) {
+				return VULKAN;
+			}
+			if (backend instanceof GlDevice) {
+				return OPENGL;
+			}
+		} catch (Throwable ignored) {
+			// Not a FrontendGpuDevice (e.g. a stub) - fall back to name detection.
+		}
+
+		return fromName(device.getDeviceInfo().backendName());
 	}
 
 	/**
