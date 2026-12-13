@@ -2,6 +2,19 @@
 
 # Iris
 
+## 本分支说明（Fork notes）
+
+本分支同步自上游 [IrisShaders/Iris](https://github.com/IrisShaders/Iris) 的 `26.3-new` 分支。因此 OpenGL / Vulkan 双后端渲染框架（`GraphicsBackend`、`GlRenderBackend`、`VulkanRenderBackend` 及相关 Vulkan mixin）均由上游提供，并非本 fork 从零实现。
+
+**项目目标：** 让 Iris Shaders 在 MC 26.1 及以后版本中可同时使用 OpenGL 和 Vulkan 两种图形 API，并兼容原本为 Iris / OptiFine 开发的光影包与材质包。
+
+**本 fork 的改动记录：**
+
+- `ded6773` — 后端判定加固：`GraphicsBackend.initialize()` 改为优先通过 `FrontendDeviceAccessor.iris$getBackend()` 获取 RenderPearl 真实后端对象，用 `instanceof VulkanDevice / GlDevice` 判定当前渲染器，字符串解析仅作兜底。避免 26.1+ 因设备名字符串变化而认错渲染器。
+- `04bda37` — `GraphicsBackend.fromName()` 容错解析带版本号的后端名（如 `Vulkan 1.3`、`OpenGL 4.6`、`GLES`）；新增 `getActive()` / `isInitialized()` 访问器及后端初始化日志。
+
+> 说明：以上改动通过 javac + 桩类做局部编译验证；完整 Gradle 构建受本环境 NeoForge / RenderPearl 依赖下载限制未能跑通，需在有依赖的环境中做最终运行时验证。
+
 ## Links
 
 * **Visit [our website](https://irisshaders.dev) for downloads and pretty screenshots!**
