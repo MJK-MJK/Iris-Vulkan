@@ -45,8 +45,9 @@ Canvas 是另一款已经颇具人气的光影模组。然而对我来说，它�
 
 * **更可靠的后端检测。** `GraphicsBackend.initialize()` 现在通过 `FrontendDeviceAccessor.iris$getBackend()` 读取真实的 RenderPearl 后端对象，并检查 `VulkanDevice` / `GlDevice`，而不再解析设备名字符串。字符串解析仅作为兜底。这样可避免在 26.1 与后续版本之间设备名发生变化时误判渲染器。详见提交 `ded6773`。
 * **兼容版本号的解析。** `GraphicsBackend.fromName()` 现在接受带版本号的名称，如 `Vulkan 1.3`、`OpenGL 4.6` 和 `GLES`，并新增 `getActive()` / `isInitialized()` 访问器以及后端初始化日志。详见提交 `04bda37`。
+* **帧率限制与 Minecraft 设置同步。** 原版 `FramerateLimitTracker` 会根据菜单、AFK、窗口失焦等状态自行压低帧率上限（60 / 30 / 10 FPS），导致即使在游戏中把帧率设为无限制，帧率仍被卡在 60。新增的 `MixinFramerateLimitSync` 让 `getFramerateLimit()` 始终返回玩家在视频设置中选定的值，不再受这些自动节流影响；该 mixin 作用于两种图形后端。详见提交 `bced734`。
 
-这些改动已通过将受影响的类针对桩类（stub）编译的方式验证；由于构建环境中无法访问 NeoForge / RenderPearl 依赖，完整的 Gradle 构建未能完成，因此最终的游戏内验证仍待进行。
+这些改动已通过对受影响的类针对桩类（stub）编译，以及完整的 `:fabric:jar` Gradle 构建进行验证。最终的游戏内表现仍建议在目标版本中实测确认。
 
 
 ## 目前的开发进展如何？
