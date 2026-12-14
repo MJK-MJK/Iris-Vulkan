@@ -45,11 +45,9 @@ Canvas 是另一款已经颇具人气的光影模组。然而对我来说，它�
 
 * **更可靠的后端检测。** `GraphicsBackend.initialize()` 现在通过 `FrontendDeviceAccessor.iris$getBackend()` 读取真实的 RenderPearl 后端对象，并检查 `VulkanDevice` / `GlDevice`，而不再解析设备名字符串。字符串解析仅作为兜底。这样可避免在 26.1 与后续版本之间设备名发生变化时误判渲染器。详见提交 `ded6773`。
 * **兼容版本号的解析。** `GraphicsBackend.fromName()` 现在接受带版本号的名称，如 `Vulkan 1.3`、`OpenGL 4.6` 和 `GLES`，并新增 `getActive()` / `isInitialized()` 访问器以及后端初始化日志。详见提交 `04bda37`。
-* **帧率无限制与原版调度的整合。** 原版 `FramerateLimitTracker` 会根据菜单、AFK、窗口失焦等状态自行压低帧率上限（60 / 30 / 10 FPS）。`MixinFramerateLimitSync` 将"无限制"与原版调度整合为一套默认生效、无需开关的行为：当玩家在视频设置中选择**无限制**时，Iris 会在所有状态下绕过上述节流，保证真正无限制；当玩家选定**具体帧率上限**时，则完全保留 Minecraft 原生的降帧调度。两种图形后端均适用，无需任何配置项。
-
-  注意：Iris 本身不会限制帧率到 60；如果发现帧率被卡在 60，请先检查显卡驱动面板或帧率监控软件（如 MSI Afterburner / RTSS、NVIDIA App）中的全局帧率限制。
-
 这些改动已通过对受影响的类针对桩类（stub）编译，以及完整的 `:fabric:jar` Gradle 构建进行验证。最终的游戏内表现仍建议在目标版本中实测确认。
+
+关于帧率：Iris 不干预游戏的帧率调度，完全交由 Minecraft 原版处理。当在视频设置中选择"无限制"时，仅在游戏内正常渲染画面时才真正不限帧；在主菜单、暂停菜单、AFK 或窗口失焦时，仍按原版规则降帧（60 / 30 / 10 FPS）。如果发现帧率被卡在 60，通常是显卡驱动面板或帧率监控软件（如 MSI Afterburner / RTSS、NVIDIA App）施加了全局帧率限制，请优先检查这些外部设置。
 
 
 ## 目前的开发进展如何？
