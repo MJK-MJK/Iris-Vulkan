@@ -51,6 +51,12 @@ public class IrisConfig {
 	 * If the update notification should be disabled or not.
 	 */
 	private boolean disableUpdateMessage;
+	/**
+	 * If Iris should override Minecraft's framerate throttling (menus, AFK,
+	 * unfocused window) and always follow the framerate limit set in MC's video
+	 * settings. Disabled by default so vanilla throttling stays intact.
+	 */
+	private boolean syncFramerateLimit;
 
 	public IrisConfig(Path propertiesPath, Path excluded) {
 		shaderPackName = null;
@@ -58,6 +64,7 @@ public class IrisConfig {
 		allowUnknownShaders = false;
 		enableDebugOptions = false;
 		disableUpdateMessage = false;
+		syncFramerateLimit = false;
 		this.propertiesPath = propertiesPath;
 		this.excludedPath = excluded;
 	}
@@ -120,6 +127,19 @@ public class IrisConfig {
 		return disableUpdateMessage;
 	}
 
+	/**
+	 * Whether Iris should make the effective framerate limit follow the value
+	 * chosen in Minecraft's video settings, bypassing vanilla automatic
+	 * throttling states (menus, AFK, unfocused window).
+	 */
+	public boolean shouldSyncFramerateLimit() {
+		return syncFramerateLimit;
+	}
+
+	public void setSyncFramerateLimit(boolean enabled) {
+		this.syncFramerateLimit = enabled;
+	}
+
 	public void setDebugEnabled(boolean enabled) {
 		enableDebugOptions = enabled;
 	}
@@ -171,6 +191,7 @@ public class IrisConfig {
 		allowUnknownShaders = "true".equals(properties.getProperty("allowUnknownShaders"));
 		enableDebugOptions = "true".equals(properties.getProperty("enableDebugOptions"));
 		disableUpdateMessage = "true".equals(properties.getProperty("disableUpdateMessage"));
+		syncFramerateLimit = "true".equals(properties.getProperty("syncFramerateLimit"));
 		try {
 			IrisVideoSettings.shadowDistance = Integer.parseInt(properties.getProperty("maxShadowRenderDistance", "32"));
 			IrisVideoSettings.colorSpace = ColorSpace.valueOf(properties.getProperty("colorSpace", "SRGB"));
@@ -200,6 +221,7 @@ public class IrisConfig {
 		properties.setProperty("allowUnknownShaders", Boolean.toString(allowUnknownShaders));
 		properties.setProperty("enableDebugOptions", Boolean.toString(enableDebugOptions));
 		properties.setProperty("disableUpdateMessage", Boolean.toString(disableUpdateMessage));
+		properties.setProperty("syncFramerateLimit", Boolean.toString(syncFramerateLimit));
 		properties.setProperty("maxShadowRenderDistance", String.valueOf(IrisVideoSettings.shadowDistance));
 		properties.setProperty("colorSpace", IrisVideoSettings.colorSpace.name());
 		// NB: This uses ISO-8859-1 with unicode escapes as the encoding
