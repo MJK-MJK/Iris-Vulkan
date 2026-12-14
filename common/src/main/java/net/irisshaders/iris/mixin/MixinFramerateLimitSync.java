@@ -1,7 +1,6 @@
 package net.irisshaders.iris.mixin;
 
 import net.irisshaders.iris.Iris;
-import net.irisshaders.iris.config.IrisConfig;
 import net.minecraft.client.Options;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,15 +10,18 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Optional toggle that makes the effective framerate limit follow the value
- * the player chose in Minecraft's video settings, instead of letting vanilla
- * throttling states clamp it (60 FPS in menus, 30/10 FPS when AFK, 10 FPS for
- * an unfocused window).
- * <p>
- * This is gated behind the {@code syncFramerateLimit} Iris config option and is
- * disabled by default. When disabled, vanilla's throttling scheduling is left
- * completely untouched. Enable it only if a third-party global frame cap makes
- * it necessary to force the game's own setting through.
+ * Integrates an "unlimited framerate" mode with Minecraft's vanilla framerate
+ * throttling schedule, without requiring any config toggle.
+ *
+ * <p>Vanilla {@code FramerateLimitTracker} clamps the effective limit in
+ * several throttling states (60 FPS in menus, 30 FPS on long AFK, 10 FPS on
+ * short AFK or an iconified window). This mixin keeps that vanilla scheduling
+ * intact whenever the player has chosen a specific framerate cap, but bypasses
+ * all throttling when the player has explicitly selected "Unlimited" in
+ * Minecraft's video settings — so "unlimited" really means unlimited in every
+ * state.</p>
+ *
+ * <p>Applies to both the OpenGL and Vulkan backends.</p>
  */
 @Mixin(com.mojang.blaze3d.platform.FramerateLimitTracker.class)
 public abstract class MixinFramerateLimitSync {
@@ -27,21 +29,23 @@ public abstract class MixinFramerateLimitSync {
 	@Final
 	private Options options;
 
-	private static boolean iris$loggedFramerateSync;
+	private static boolean iris$loggedFramerateIntegration;
 
 	@Inject(method = "getFramerateLimit", at = @At("HEAD"), cancellable = true)
-	private void iris$syncFramerateLimit(CallbackInfoReturnable<Integer> cir) {
-		IrisConfig config = Iris.getIrisConfig();
-		if (config == null || !config.shouldSyncFramerateLimit()) {
+	private void iris$integrateFramerateLimit(CallbackInfoReturnable<Integer> cir) {
+		int configured = this.options.framerateLimit().get();
+
+		// Only lift the cap when the player explicitly asked for unlimited
+		// framerate. Otherwise let vanilla throttling (menus, AFK, unfocused
+		// window) run exactly as it normally would.
+		if (configured < Options.UNLIMITED_FRAMERATE_CUTOFF) {
 			return;
 		}
 
-		int configured = this.options.framerateLimit().get();
-
-		if (!iris$loggedFramerateSync) {
-			iris$loggedFramerateSync = true;
-			Iris.logger.info("[Iris] Framerate limit sync enabled: following Minecraft setting = " + configured
-				+ " (unlimited = " + Options.UNLIMITED_FRAMERATE_CUTOFF + ")");
+		if (!iris$loggedFramerateIntegration) {
+			iris$loggedFramerateIntegration = true;
+			Iris.logger.info("[Iris] Unlimited framerate mode active: bypassing vanilla throttling (cap = "
+				+ configured + ")");
 		}
 
 		cir.setReturnValue(configured);
