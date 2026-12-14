@@ -52,6 +52,7 @@
     "MixinGpuTexture",
     "MixinGpuTexture2",
     "MixinGpuTexture3",
+    "MixinFramerateLimitSync",
     "MixinGuiRenderer",
     "MixinItem",
     "MixinItemInHandRenderer",
