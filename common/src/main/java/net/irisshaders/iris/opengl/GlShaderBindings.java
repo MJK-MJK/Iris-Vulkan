@@ -8,7 +8,9 @@ import com.mojang.renderpearl.backend.opengl.GlTextureView;
 import it.unimi.dsi.fastutil.objects.Object2IntAVLTreeMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.gl.IrisRenderSystem;
+import net.irisshaders.iris.gl.sampler.SamplerHolder;
 import net.irisshaders.iris.pipeline.transform.PatchShaderType;
 import net.irisshaders.iris.pipeline.transform.PatchedShader;
 import net.irisshaders.iris.pipeline.transform.ShaderResourceLayout;
@@ -25,7 +27,15 @@ import org.lwjgl.opengl.GL32C;
 import org.lwjgl.opengl.GL40C;
 import org.lwjgl.opengl.GL43C;
 
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
 public class GlShaderBindings implements AutoCloseable {
+	// External mods (e.g. Voxy) can inject sampler textures into Iris shaders, then close
+	// those textures while Iris still holds a binding to them. Warn only once per sampler
+	// so a live render loop doesn't flood the log.
+	private static final Set<String> WARNED_CLOSED_SAMPLERS = ConcurrentHashMap.newKeySet();
+
 	public final int program;
 	public final PatchedShader source;
 	private final Object2IntMap<String> bindings;
@@ -198,10 +208,31 @@ public class GlShaderBindings implements AutoCloseable {
 
 				case SAMPLER -> {
 					var samplerBinding = resources.getSamplers().get(descriptor.name());
-					var texture = samplerBinding.texture() == null ? null : samplerBinding.texture().resolve(samplerBinding.reference().type());
+					SamplerHolder.TextureBinding.Resolved texture;
+
+					try {
+						texture = samplerBinding.texture() == null ? null
+							: samplerBinding.texture().resolve(samplerBinding.reference().type());
+					} catch (IllegalStateException unavailable) {
+						// An external mod (e.g. Voxy) injected a sampler texture into the shader
+						// and then closed it while this program still references it. Don't crash
+						// the whole render frame: bind an empty texture for this unit instead.
+						if (WARNED_CLOSED_SAMPLERS.add(descriptor.name())) {
+							Iris.logger.warn("Sampler '" + descriptor.name()
+								+ "' references a texture that was closed or became unavailable (likely by an external mod); "
+								+ "binding an empty texture instead of crashing. This may cause minor visual artifacts.", unavailable);
+						}
+						texture = null;
+					}
+
 					GlStateManager._activeTexture(GL13C.GL_TEXTURE0 + binding);
 					if (texture == null) {
-						GL11C.glBindTexture(GL31C.GL_TEXTURE_BUFFER, Math.toIntExact(samplerBinding.texelBuffer().getAsLong()));
+						var texelBuffer = samplerBinding.texelBuffer();
+						if (texelBuffer != null) {
+							GL11C.glBindTexture(GL31C.GL_TEXTURE_BUFFER, Math.toIntExact(texelBuffer.getAsLong()));
+						} else {
+							GL11C.glBindTexture(GL11C.GL_TEXTURE_2D, 0);
+						}
 						IrisRenderSystem.bindSamplerToUnit(binding, 0);
 						continue;
 					}
